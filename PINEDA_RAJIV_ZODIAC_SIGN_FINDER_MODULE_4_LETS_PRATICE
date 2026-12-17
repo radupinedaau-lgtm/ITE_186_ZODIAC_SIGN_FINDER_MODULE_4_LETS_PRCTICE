@@ -1,0 +1,80 @@
+import java.util.Scanner;
+
+public class ZodiacSignFinder {
+
+    private static final int[] CUTOFF_DAYS = {20, 19, 21, 20, 21, 21, 23, 23, 23, 23, 22, 22};
+
+    private static final String[] SIGN_BEFORE_CUTOFF = {
+        "Capricorn", "Aquarius", "Pisces", "Aries", "Taurus", "Gemini",
+        "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius"
+    };
+
+    private static final String[] SIGN_FROM_CUTOFF = {
+        "Aquarius", "Pisces", "Aries", "Taurus", "Gemini", "Cancer",
+        "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn"
+    };
+
+    public static boolean isLeapYear(int year) {
+        return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+    }
+
+    public static int daysInMonth(int month, int year) {
+        switch (month) {
+            case 2:
+                return isLeapYear(year) ? 29 : 28;
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                return 30;
+            default:
+                return 31;
+        }
+    }
+
+    public static String getZodiacSign(int month, int day) {
+        int index = month - 1;
+        if (day < CUTOFF_DAYS[index]) {
+            return SIGN_BEFORE_CUTOFF[index];
+        }
+        return SIGN_FROM_CUTOFF[index];
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("=== Zodiac Sign Finder ===");
+
+        System.out.print("Enter your birth month (1-12): ");
+        if (!scanner.hasNextInt()) {
+            System.out.println("Invalid input. Please enter numbers only.");
+            return;
+        }
+        int month = scanner.nextInt();
+
+        System.out.print("Enter your birth day (1-31): ");
+        if (!scanner.hasNextInt()) {
+            System.out.println("Invalid input. Please enter numbers only.");
+            return;
+        }
+        int day = scanner.nextInt();
+
+        System.out.print("Enter your birth year (e.g., 1998): ");
+        if (!scanner.hasNextInt()) {
+            System.out.println("Invalid input. Please enter numbers only.");
+            return;
+        }
+        int year = scanner.nextInt();
+
+        if (month < 1 || month > 12 || year < 1 || day < 1 || day > daysInMonth(month, year)) {
+            System.out.println("Invalid date. Please check the month, day, and year you entered.");
+            return;
+        }
+
+        System.out.println();
+        System.out.println("Birth date: " + month + "/" + day + "/" + year);
+        System.out.println("Your zodiac sign is: " + getZodiacSign(month, day));
+
+        scanner.close();
+    }
+}
